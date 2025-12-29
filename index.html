@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light">
+    <title>Проект помощи — лендинг</title>
+    <meta property="og:title" content="Проект помощи — поддержка и сборы">
+    <meta property="og:description" content="Поддержите тех, кому сейчас важна помощь: финансово, вещами или волонтёрством.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="description" content="Лендинг проекта помощи: пожертвования, сборы, пункты приёма, новости, FAQ." />
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header__in">
+                <a class="brand" href="#top" aria-label="На главную">
+                    <div class="brand__logo" aria-hidden="true"></div>
+                    <div class="brand__text">
+                        <div class="brand__title">Проект помощи</div>
+                        <div class="brand__sub">поддержка • сборы • отчёты</div>
+                    </div>
+                </a>
+
+                <nav class="nav" aria-label="Навигация">
+                    <a href="#about">о портале</a>
+                    <a href="#help">чем помочь?</a>
+                    <a href="#points">пункты сбора</a>
+                    <a href="#news">сводки</a>
+                    <a href="#faq">вопросы</a>
+                    <a href="#words">слова поддержки</a>
+                </nav>
+
+                <div class="header__actions">
+                    <div class="chip" title="Контактная линия">
+                        <span class="dot" aria-hidden="true"></span>
+                        <span>8 (800) 000-00-00</span>
+                    </div>
+                    <button class="btn btn--ghost burger" id="burgerBtn" type="button" aria-expanded="false" aria-controls="mobileNav">
+          Меню
+        </button>
+                    <a class="btn btn--primary" href="#donate">Поддержать</a>
+                </div>
+            </div>
+
+            <div class="mobileNav" id="mobileNav" data-open="false">
+                <a href="#about">О портале</a>
+                <a href="#help">Чем помочь?</a>
+                <a href="#points">Пункты сбора</a>
+                <a href="#news">Сводки / новости</a>
+                <a href="#faq">Вопросы</a>
+                <a href="#words">Слова поддержки</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <div class="hero">
+            <div class="container">
+                <div class="hero__grid">
+                    <article class="heroCard">
+                        <div class="heroCard__bg" aria-hidden="true"></div>
+                        <div class="heroCard__content">
+                            <div class="kicker">
+                                <span class="tag">Всё для результата</span>
+                                <span>прозрачно • адресно • быстро</span>
+                            </div>
+                            <h1>Поддержите тех, кому сейчас важна помощь</h1>
+                            <p class="lead">
+                                Сделайте вклад: финансово, вещами или волонтёрством. Мы публикуем отчёты и показываем, как помощь превращается в конкретные поставки и действия.
+                            </p>
+                            <div class="hero__cta">
+                                <a class="btn btn--primary" href="#donate">Поддержать сейчас</a>
+                                <a class="btn" href="#help">Посмотреть, чем помочь</a>
+                                <a class="btn btn--ghost" href="#news">Читать новости</a>
+                            </div>
+                            <div class="hero__meta">
+                                <div class="metaItem">✔️ Проверка заявок</div>
+                                <div class="metaItem">📦 Учёт и логистика</div>
+                                <div class="metaItem">🧾 Публичная отчётность</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <aside class="sideCard" id="donate">
+                        <div class="sideCard__top">
+                            <p class="sideCard__title">Поддержать сбор</p>
+                            <p class="sideCard__desc">Заполни сумму и выбери способ. Это демо-форма — подключи платёжный провайдер позже.</p>
+                        </div>
+
+                        <form class="donate" onsubmit="return false;">
+                            <div class="field">
+                                <div class="label">Сумма (₽)</div>
+                                <div class="input">
+                                    <span style="opacity:.85">₽</span>
+                                    <input id="amount" inputmode="numeric" placeholder="Например, 500" />
+                                </div>
+                            </div>
+
+
+                            <div class="field">
+                                <div class="label">Быстрый выбор</div>
+                                <div class="amountRow" id="amountRow">
+                                    <button class="chipBtn" type="button" data-amount="300">300 ₽</button>
+                                    <button class="chipBtn" type="button" data-amount="500">500 ₽</button>
+                                    <button class="chipBtn" type="button" data-amount="1000">1 000 ₽</button>
+                                    <button class="chipBtn" type="button" data-amount="3000">3 000 ₽</button>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <div class="label">Способ</div>
+                                <div class="stack" style="gap:10px">
+                                    <button class="btn btn--primary" type="button" onclick="fakePay('card')">Банковской картой</button>
+                                    <button class="btn" type="button" onclick="fakePay('qr')">По QR-коду</button>
+                                    <button class="btn" type="button" onclick="fakePay('sms')">По SMS</button>
+                                </div>
+                            </div>
+
+                            <label class="check">
+              <input id="agree" type="checkbox" />
+              <span>Я принимаю условия оферты и пользовательского соглашения (в демо — просто чекбокс).</span>
+            </label>
+
+                            <div id="payNote" class="small note">
+                                Выберите способ и подтвердите согласие.
+                            </div>
+                        </form>
+                    </aside>
+                </div>
+            </div>
+        </div>
+
+        <section id="about">
+            <div class="container">
+                <div class="sectionHead">
+                    <div>
+                        <h2>О портале</h2>
+                        <p>Коротко объясняем цель, как устроены сборы и какие форматы участия доступны.</p>
+                    </div>
+                    <a class="btn btn--ghost" href="#faq">Вопросы и ответы</a>
+                </div>
+
+                <div class="grid3">
+                    <div class="card">
+                        <div class="cardPad">
+                            <p class="cardTitle">Адресная помощь</p>
+                            <p class="cardText">Каждый сбор привязан к понятной цели: оборудование, логистика, гуманитарные наборы и т.д.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="cardPad">
+                            <p class="cardTitle">Прозрачный процесс</p>
+                            <p class="cardText">Публикуем статусы: сбор → закупка → передано. Можно вести реестр поставок и отчёты.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="cardPad">
+                            <p class="cardTitle">Разные способы участия</p>
+                            <p class="cardText">Финансово, вещами, волонтёрством, производством/ремонтом — выбери удобный формат.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="help">
+            <div class="container">
+                <div class="sectionHead">
+                    <div>
+                        <h2>Чем помочь?</h2>
+                        <p>Примеры “сборов” (карточки). Контент подставишь свой: названия, статусы, ссылки.</p>
+                    </div>
+                    <a class="btn" href="#points">Пункты приёма</a>
+                </div>
+
+                <div class="collectionGrid">
+                    <article class="collect">
+                        <div class="collect__img" aria-hidden="true"></div>
+                        <div class="collect__body">
+                            <div class="statusRow">
+                                <span class="pill pill--run">Идёт сбор</span>
+                                <span class="pill">обновлено сегодня</span>
+                            </div>
+                            <p class="cardTitle" style="margin:0">Сбор на экипировку и медицину</p>
+                            <p class="cardText" style="margin:0">Аптечки, расходники, средства связи — по подтверждённым запросам.</p>
+                            <div class="collect__actions">
+                                <a class="btn btn--primary" href="#donate">Поддержать</a>
+                                <a class="btn" href="#faq">Подробнее</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="collect">
+                        <div class="collect__img" aria-hidden="true"></div>
+                        <div class="collect__body">
+                            <div class="statusRow">
+                                <span class="pill pill--ok">Деньги собраны</span>
+                                <span class="pill">идёт закупка</span>
+                            </div>
+                            <p class="cardTitle" style="margin:0">Сбор на технику</p>
+                            <p class="cardText" style="margin:0">Навигация, питание, генераторы — всё по спецификациям и смете.</p>
+                            <div class="collect__actions">
+                                <a class="btn" href="#news">Смотреть отчёт</a>
+                                <a class="btn btn--ghost" href="#donate">Поддержать другой</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="collect">
+                        <div class="collect__img" aria-hidden="true"></div>
+                        <div class="collect__body">
+                            <div class="statusRow">
+                                <span class="pill">Сбор завершён</span>
+                                <span class="pill pill--ok">Передано</span>
+                            </div>
+                            <p class="cardTitle" style="margin:0">Гуманитарные наборы</p>
+                            <p class="cardText" style="margin:0">Продукты, гигиена, тёплые вещи — выдача через проверенные точки.</p>
+                            <div class="collect__actions">
+                                <a class="btn" href="#news">Фото/видео</a>
+                                <a class="btn btn--ghost" href="#help">Все сборы</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="points">
+            <div class="container">
+                <div class="sectionHead">
+                    <div>
+                        <h2>Пункты сбора</h2>
+                        <p>Демо-список. Обычно тут делают поиск по городу/региону и карточки адресов.</p>
+                    </div>
+                    <button class="btn btn--ghost" type="button" onclick="scrollToDonate()">Поддержать онлайн</button>
+                </div>
+
+                <div class="grid3">
+                    <div class="card">
+                        <div class="cardPad">
+                            <p class="cardTitle">Москва</p>
+                            <p class="cardText">ул. Примерная, 10 • 10:00–19:00<br><span class="small">+7 (000) 000-00-00</span></p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="cardPad">
+                            <p class="cardTitle">Санкт-Петербург</p>
+                            <p class="cardText">пр. Демонстрационный, 25 • 11:00–20:00<br><span class="small">+7 (000) 000-00-00</span></p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="cardPad">
+                            <p class="cardTitle">Екатеринбург</p>
+                            <p class="cardText">ул. Примерная, 3 • 09:00–18:00<br><span class="small">+7 (000) 000-00-00</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="news">
+            <div class="container">
+                <div class="sectionHead">
+                    <div>
+                        <h2>Сводки и новости</h2>
+                        <p>Блок под новости: карточки с датами, превью и ссылками на детальную страницу.</p>
+                    </div>
+                    <a class="btn btn--ghost" href="#words">Слова поддержки</a>
+                </div>
+
+                <div class="grid3">
+                    <article class="card">
+                        <div class="cardPad">
+                            <p class="small" style="margin:0">30.12.2025 • 12:50</p>
+                            <p class="cardTitle" style="margin-top:10px">Доставили партию оборудования</p>
+                            <p class="cardText">Короткое описание новости — что привезли, куда и в каком объёме.</p>
+                            <div style="margin-top:12px"><a class="btn" href="#">Читать</a></div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="cardPad">
+                            <p class="small" style="margin:0">27.12.2025 • 15:42</p>
+                            <p class="cardTitle" style="margin-top:10px">Запущен новый сбор</p>
+                            <p class="cardText">Коротко: цель, сроки, как поучаствовать и где следить за отчётами.</p>
+                            <div style="margin-top:12px"><a class="btn" href="#">Читать</a></div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="cardPad">
+                            <p class="small" style="margin:0">21.12.2025 • 16:10</p>
+                            <p class="cardTitle" style="margin-top:10px">Отчёт по закупке</p>
+                            <p class="cardText">Коротко: что куплено, суммы, документы и подтверждения передачи.</p>
+                            <div style="margin-top:12px"><a class="btn" href="#">Читать</a></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq">
+            <div class="container">
+                <div class="sectionHead">
+                    <div>
+                        <h2>Вопросы и ответы</h2>
+                        <p>Аккордеон. Подставь свои формулировки и юридические ссылки.</p>
+                    </div>
+                </div>
+
+                <div class="faq" role="region" aria-label="FAQ">
+                    <div class="faqItem" data-open="true">
+                        <button class="faqBtn" type="button">
+            <span class="faqQ">Кто организатор и как проверяются запросы?</span>
+            <span class="chev" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+                        <div class="faqA">
+                            В демо-версии — описание процесса: заявки подтверждаются документально, закрепляются за ответственными, далее формируется закупка и логистика, после — отчёт и статус “передано”.
+                        </div>
+                    </div>
+
+                    <div class="faqItem" data-open="false">
+                        <button class="faqBtn" type="button">
+            <span class="faqQ">Какие есть способы помочь?</span>
+            <span class="chev" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+                        <div class="faqA">
+                            Финансово (карта/QR/SMS), вещами (через пункты приёма), волонтёрством, перевозками, а также производством/ремонтом и технической поддержкой.
+                        </div>
+                    </div>
+
+                    <div class="faqItem" data-open="false">
+                        <button class="faqBtn" type="button">
+            <span class="faqQ">Где смотреть отчёты?</span>
+            <span class="chev" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+                        <div class="faqA">
+                            Обычно делается отдельный раздел: реестр закупок, акты передачи, фото/видео, статусы “сбор → закупка → передано”.
+                        </div>
+                    </div>
+
+                    <div class="faqItem" data-open="false">
+                        <button class="faqBtn" type="button">
+            <span class="faqQ">Как защититься от мошенников?</span>
+            <span class="chev" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+                        <div class="faqA">
+                            Размести на сайте: официальный домен, список способов оплаты, предупреждения и контакты. Никогда не публикуй “карты физлиц” — только официальные реквизиты и верифицируемые ссылки.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="words">
+            <div class="container">
+                <div class="sectionHead">
+                    <div>
+                        <h2>Слова поддержки</h2>
+                        <p>Короткие сообщения, которые можно отправить (форма) или читать (лента).</p>
+                    </div>
+                    <a class="btn btn--primary" href="#donate">Поддержать</a>
+                </div>
+
+                <div class="grid3">
+                    <div class="card">
+                        <div class="cardPad">
+                            <p class="cardTitle">Сообщение</p>
+                            <p class="cardText">«Спасибо за вашу работу. Держитесь, мы рядом.»</p>
+                            <p class="small" style="margin-top:12px">— Аноним</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="cardPad">
+                            <p class="cardTitle">Сообщение</p>
+                            <p class="cardText">«Сил и здоровья всем, кто помогает и кто ждёт дома.»</p>
+                            <p class="small" style="margin-top:12px">— Екатерина</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="cardPad">
+                            <p class="cardTitle">Отправить своё</p>
+                            <div class="input" style="margin-top:10px">
+                                <input id="msg" placeholder="Напишите слова поддержки…" />
+                            </div>
+                            <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+                                <button class="btn btn--primary" type="button" onclick="sendMsg()">Отправить</button>
+                                <button class="btn btn--ghost" type="button" onclick="document.getElementById('msg').value=''">Очистить</button>
+                            </div>
+                            <p class="small" id="msgNote" style="margin-top:10px">В демо сообщения не сохраняются.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footerGrid">
+                <div>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <div class="brand__logo" aria-hidden="true" style="width:34px;height:34px;border-radius:14px;"></div>
+                        <div>
+                            <div style="font-weight:800">Проект помощи</div>
+                            <div class="small">Демо-шаблон лендинга</div>
+                        </div>
+                    </div>
+                    <p class="small" style="margin-top:12px">
+                        Здесь обычно размещают юридическую информацию, реквизиты, политику конфиденциальности, оферту и т.д.
+                    </p>
+                </div>
+
+                <div>
+                    <div style="font-weight:800; margin-bottom:10px;">Контакты</div>
+                    <div class="small">
+                        8 (800) 000-00-00<br> info@example.org
+                        <br> г. Москва, ул. Примерная, д. 1
+                    </div>
+                </div>
+
+                <div>
+                    <div style="font-weight:800; margin-bottom:10px;">Разделы</div>
+                    <div class="links">
+                        <a href="#about">О портале</a>
+                        <a href="#help">Чем помочь</a>
+                        <a href="#points">Пункты сбора</a>
+                        <a href="#news">Новости</a>
+                        <a href="#faq">FAQ</a>
+                    </div>
+                    <p class="small" style="margin-top:12px">© <span id="year"></span> Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const burgerBtn = document.getElementById('burgerBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        if (burgerBtn) {
+            burgerBtn.addEventListener('click', () => {
+                const isOpen = mobileNav.getAttribute('data-open') === 'true';
+                mobileNav.setAttribute('data-open', String(!isOpen));
+                burgerBtn.setAttribute('aria-expanded', String(!isOpen));
+            });
+        }
+
+        // FAQ accordion
+        document.querySelectorAll('.faqItem .faqBtn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.faqItem');
+                const open = item.getAttribute('data-open') === 'true';
+                item.setAttribute('data-open', String(!open));
+            });
+        });
+
+        // Оплата (универсальный клиент: ждёт backend /api/create-payment)
+        async function fakePay(method) {
+            const amountRaw = (document.getElementById('amount').value || '').trim();
+            const agree = document.getElementById('agree').checked;
+            const note = document.getElementById('payNote');
+
+            if (!agree) {
+                note.textContent = 'Нужно принять согласие (чекбокс).';
+                return;
+            }
+            if (!amountRaw || !/^\d{1,9}$/.test(amountRaw)) {
+                note.textContent = 'Введите корректную сумму цифрами (например, 500).';
+                return;
+            }
+
+            note.textContent = 'Создаём платёж…';
+
+            try {
+                const res = await fetch('/api/create-payment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        amount: Number(amountRaw),
+                        method
+                    })
+                });
+
+                if (!res.ok) {
+                    const txt = await res.text();
+                    note.textContent = 'Сервер оплаты не настроен. (Ошибка: ' + res.status + ')';
+                    console.warn(txt);
+                    return;
+                }
+
+                const data = await res.json();
+                if (data && data.url) {
+                    window.location.href = data.url;
+                    return;
+                }
+
+                note.textContent = 'Не получили ссылку на оплату от сервера.';
+            } catch (e) {
+                note.textContent = 'Оплата пока не подключена (нужен backend /api/create-payment).';
+                console.warn(e);
+            }
+        }
+        window.fakePay = fakePay;
+
+        function scrollToDonate() {
+            document.getElementById('donate').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+        window.scrollToDonate = scrollToDonate;
+
+        function sendMsg() {
+            const msg = (document.getElementById('msg').value || '').trim();
+            const note = document.getElementById('msgNote');
+            if (!msg) {
+                note.textContent = 'Напишите сообщение перед отправкой.';
+                return;
+            }
+            note.textContent = 'Спасибо! (Демо: сообщение не сохраняется.)';
+        }
+        window.sendMsg = sendMsg;
+
+
+        // Быстрые суммы
+        function setupAmountRow() {
+            const row = document.getElementById('amountRow');
+            const input = document.getElementById('amount');
+            if (!row || !input) return;
+
+            row.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-amount]');
+                if (!btn) return;
+                const amount = btn.getAttribute('data-amount');
+                input.value = amount;
+
+                row.querySelectorAll('[data-amount]').forEach(b => b.setAttribute('data-active', 'false'));
+                btn.setAttribute('data-active', 'true');
+            });
+        }
+        setupAmountRow();
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+
+</html>
